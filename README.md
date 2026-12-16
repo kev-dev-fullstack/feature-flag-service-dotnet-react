@@ -17,9 +17,12 @@ The application follows **CQRS with MediatR**: queries read feature flag state, 
 
 **SignalR** publishes `FeatureFlagChanged` events when flags are created or updated. Connected dashboards can apply those changes immediately without polling, while automatic reconnect handling keeps the client resilient to brief connection interruptions.
 
-## Development Methodology (AI-Assisted Development)
 
-This project was built by a senior architect acting as both product owner and reviewer. Agentic AI, guided by `.cursorrules`, was used to maximize development speed while maintaining enterprise-level engineering standards. This collaborative approach delivered the project in under 48 hours, with the architect defining requirements, directing implementation, and reviewing the resulting work.
+## Key Architectural Decisions
+
+• Clean Architecture: Isolates domain rules and feature flag evaluation logic in Core with zero external framework dependencies, making persistence or caching providers easy to swap in Infrastructure.
+• CQRS with MediatR: Separates read queries from state-mutating commands (CreateFeatureFlag, UpdateFeatureFlagEnabled), keeping API endpoints thin and making business workflows straightforward to unit test.
+• Real-Time Sync via SignalR: Pushes FeatureFlagChanged events over WebSockets immediately upon updates, eliminating polling overhead and ensuring connected dashboards stay synchronized.
 
 ## Run Locally
 
