@@ -20,9 +20,9 @@ The application follows **CQRS with MediatR**: queries read feature flag state, 
 
 ## Key Architectural Decisions
 
-• Clean Architecture: Isolates domain rules and feature flag evaluation logic in Core with zero external framework dependencies, making persistence or caching providers easy to swap in Infrastructure.
-• CQRS with MediatR: Separates read queries from state-mutating commands (CreateFeatureFlag, UpdateFeatureFlagEnabled), keeping API endpoints thin and making business workflows straightforward to unit test.
-• Real-Time Sync via SignalR: Pushes FeatureFlagChanged events over WebSockets immediately upon updates, eliminating polling overhead and ensuring connected dashboards stay synchronized.
+- Clean Architecture: Isolates domain rules and feature flag evaluation logic in Core with zero external framework dependencies, making persistence or caching providers easy to swap in Infrastructure.
+- CQRS with MediatR: Separates read queries from state-mutating commands (CreateFeatureFlag, UpdateFeatureFlagEnabled), keeping API endpoints thin and making business workflows straightforward to unit test.
+- Real-Time Sync via SignalR: Pushes FeatureFlagChanged events over WebSockets immediately upon updates, eliminating polling overhead and ensuring connected dashboards stay synchronized.
 
 ## Run Locally
 
